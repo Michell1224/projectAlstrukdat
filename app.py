@@ -12,32 +12,8 @@ import streamlit as st
 APP_DIR = Path(__file__).parent
 DB_PATH = APP_DIR / "studybuddy.db"
 
-st.set_page_config(page_title="StudyBuddy", page_icon="📚", layout="wide")
+st.set_page_config(page_title="StudyBuddy", layout="wide")
 
-# -------------------- STYLE --------------------
-st.markdown("""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
-html, body, [class*="css"] { font-family: 'DM Sans', sans-serif; }
-.stApp { background: #F5F7FC; }
-[data-testid="stSidebar"] { background: linear-gradient(180deg,#172554 0%,#312E81 100%); }
-[data-testid="stSidebar"] * { color: #F8FAFC !important; }
-.brand { font-size:27px; font-weight:800; color:white; padding:8px 0 2px; }
-.brand-sub { color:#C7D2FE; font-size:12px; margin-bottom:24px; }
-.hero { background:linear-gradient(115deg,#4F46E5,#7C3AED 55%,#A855F7); padding:27px 30px; border-radius:22px; color:white; margin-bottom:22px; box-shadow:0 12px 30px rgba(79,70,229,.18); }
-.hero h1 { color:white; font-size:29px; margin:0 0 5px; }
-.hero p { color:#EDE9FE; margin:0; font-size:14px; }
-.metric-card { background:white; border:1px solid #E8EAF4; border-radius:18px; padding:18px 20px; box-shadow:0 4px 14px rgba(31,41,55,.035); min-height:108px; }
-.metric-label { color:#64748B; font-size:13px; font-weight:600; }
-.metric-value { color:#172554; font-size:30px; font-weight:800; margin-top:5px; }
-.metric-note { color:#94A3B8; font-size:11px; margin-top:2px; }
-.section-title { color:#172554; font-size:19px; font-weight:800; margin:8px 0 12px; }
-div[data-testid="stForm"] { background:white; padding:20px; border:1px solid #E8EAF4; border-radius:18px; }
-.stButton > button, div[data-testid="stFormSubmitButton"] > button { border-radius:11px; border:0; font-weight:700; background:linear-gradient(90deg,#4F46E5,#7C3AED); color:white; }
-.stButton > button:hover, div[data-testid="stFormSubmitButton"] > button:hover { color:white; filter:brightness(1.06); }
-.auth-wrap { max-width:560px; margin: 35px auto; background:white; padding:30px; border:1px solid #E8EAF4; border-radius:22px; box-shadow:0 10px 35px rgba(31,41,55,.06); }
-</style>
-""", unsafe_allow_html=True)
 
 # -------------------- DATABASE --------------------
 def get_connection():
@@ -154,7 +130,7 @@ def delete_task(user_id, task_id):
 
 init_db()
 
-# -------------------- AUTENTIFIKASI --------------------
+# -------------------- Bagian Login --------------------
 if "user" not in st.session_state:
     st.session_state.user = None
 if "auth_page" not in st.session_state:
@@ -162,7 +138,7 @@ if "auth_page" not in st.session_state:
 
 def show_auth():
     st.markdown('<div class="auth-wrap">', unsafe_allow_html=True)
-    st.markdown("<h1 style='text-align:center;color:#312E81'>📚 StudyBuddy</h1>", unsafe_allow_html=True)
+    st.markdown("<h1 style='text-align:center;color:#312E81'> StudyBuddy</h1>", unsafe_allow_html=True)
     st.markdown("<p style='text-align:center;color:#64748B'>Jadwal Beres, Hidup lebih lega</p>", unsafe_allow_html=True)
 
     tab_login, tab_register = st.tabs(["Login", "Register"])
@@ -220,10 +196,10 @@ user = st.session_state.user
 today = date.today()
 
 with st.sidebar:
-    st.markdown('<div class="brand">📚 StudyBuddy</div>', unsafe_allow_html=True)
+    st.markdown('<div class="brand">StudyBuddy</div>', unsafe_allow_html=True)
     st.markdown('<div class="brand-sub">Jadwal Beres, Hidup lebih lega</div>', unsafe_allow_html=True)
     st.markdown(f"**Halo, {user['full_name']}!**")
-    page = st.radio("NAVIGASI", ["🏠 Dashboard", "➕ Tambah Tugas", "🗂️ Kelola Tugas"])
+    page = st.radio("NAVIGASI", ["Dashboard", "Tambah Tugas", "Kelola Tugas"])
     st.markdown("---")
     if st.button("Keluar / Logout", use_container_width=True):
         st.session_state.user = None
@@ -231,9 +207,10 @@ with st.sidebar:
 
 tasks = load_tasks(user["id"])
 
+
 # -------------------- BAGIAN DASHBOARD --------------------
-if page == "🏠 Dashboard":
-    st.markdown(f'<div class="hero"><h1>Halo, {user["full_name"]}! 👋</h1><p>Jadwal Beres, Hidup lebih lega.</p></div>', unsafe_allow_html=True)
+if page == "Dashboard":
+    st.markdown(f'<div class="hero"><h1>Halo, {user["full_name"]}! </h1><p>Jadwal Beres, Hidup lebih lega.</p></div>', unsafe_allow_html=True)
     total = len(tasks)
     completed = int((tasks["status"] == "Selesai").sum()) if total else 0
     pending = total - completed
@@ -241,10 +218,10 @@ if page == "🏠 Dashboard":
 
     cols = st.columns(4)
     metrics = [
-        ("📌 Total Tugas", total, "Semua tugas tercatat"),
-        ("✅ Selesai", completed, "Tugas sudah diselesaikan"),
-        ("⏳ Belum Selesai", pending, "Tugas yang masih berjalan"),
-        ("⚠️ Terlambat", overdue, "Melewati deadline"),
+        ("Total Tugas", total, "Semua tugas tercatat"),
+        ("Selesai", completed, "Tugas sudah diselesaikan"),
+        ("Belum Selesai", pending, "Tugas yang masih berjalan"),
+        ("Terlambat", overdue, "Melewati deadline"),
     ]
     for col, (label, value, note) in zip(cols, metrics):
         with col:
@@ -253,7 +230,7 @@ if page == "🏠 Dashboard":
     st.markdown("<br>", unsafe_allow_html=True)
     left, right = st.columns([1.1, 1])
     with left:
-        st.markdown('<div class="section-title">📋 Tugas Terdekat</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-title">Tugas Terdekat</div>', unsafe_allow_html=True)
         if tasks.empty:
             st.info("Belum ada tugas. Tambahkan tugas melalui menu Tambah Tugas.")
         else:
@@ -266,29 +243,30 @@ if page == "🏠 Dashboard":
                     "priority":"Prioritas", "status":"Status"})
                 st.dataframe(view, use_container_width=True, hide_index=True)
     with right:
-        st.markdown('<div class="section-title">📊 Status Tugas</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-title">Status Tugas</div>', unsafe_allow_html=True)
         if tasks.empty:
             st.info("Grafik muncul setelah ada tugas.")
         else:
             counts = tasks["status"].value_counts().rename_axis("Status").reset_index(name="Jumlah")
             fig = px.pie(counts, names="Status", values="Jumlah", hole=.62,
-                         color_discrete_sequence=["#6366F1", "#22C55E", "#F59E0B"])
+                         color_discrete_sequence=["#FFC0CB", "#22C55E", "#FFFF00"])
             fig.update_layout(margin=dict(t=8,b=8,l=8,r=8), paper_bgcolor="rgba(0,0,0,0)", height=260, legend_title_text="")
             st.plotly_chart(fig, use_container_width=True)
 
-    st.markdown('<div class="section-title">🎯 Tugas berdasarkan Prioritas</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-title">Tugas berdasarkan Prioritas</div>', unsafe_allow_html=True)
     if not tasks.empty:
         order = ["Tinggi", "Sedang", "Rendah"]
         counts = tasks["priority"].value_counts().reindex(order, fill_value=0).rename_axis("Prioritas").reset_index(name="Jumlah")
         fig = px.bar(counts, x="Prioritas", y="Jumlah", text="Jumlah", color="Prioritas",
-                     color_discrete_map={"Tinggi":"#F97316","Sedang":"#6366F1","Rendah":"#14B8A6"})
+                     color_discrete_map={"Tinggi":"#F97316","Sedang":"#FF0000","Rendah":"#0000FF"})
         fig.update_layout(showlegend=False, height=270, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", yaxis_title="Jumlah Tugas", xaxis_title="")
         st.plotly_chart(fig, use_container_width=True)
 
+
 # -------------------- BAGIAN TAMBAH TUGAS --------------------
-elif page == "➕ Tambah Tugas":
+elif page == "Tambah Tugas":
     st.markdown('<div class="hero"><h1>Tambah Tugas Baru ✨</h1><p>Catat tugas kuliahmu supaya tidak ada deadline yang terlewat.</p></div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-title">📝 Informasi Tugas</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-title">Informasi Tugas</div>', unsafe_allow_html=True)
     with st.form("add_task_form", clear_on_submit=True):
         title = st.text_input("Nama tugas *", placeholder="Contoh: Membuat laporan praktikum")
         course = st.text_input("Mata kuliah *", placeholder="Contoh: Algoritma dan Struktur Data")
@@ -298,7 +276,7 @@ elif page == "➕ Tambah Tugas":
             deadline = st.date_input("Deadline *", value=today + timedelta(days=7), min_value=today, format="DD/MM/YYYY")
         with c2:
             priority = st.selectbox("Prioritas *", ["Tinggi", "Sedang", "Rendah"])
-        submitted = st.form_submit_button("💾 Simpan Tugas", use_container_width=True)
+        submitted = st.form_submit_button("Simpan Tugas", use_container_width=True)
         if submitted:
             if not title.strip() or not course.strip():
                 st.error("Nama tugas dan mata kuliah wajib diisi.")
@@ -308,12 +286,12 @@ elif page == "➕ Tambah Tugas":
                 st.rerun()
 
 # -------------------- BAGIAN KELOLA TUGAS --------------------
-elif page == "🗂️ Kelola Tugas":
-    st.markdown('<div class="hero"><h1>Kelola Tugas 🗂️</h1><p>Edit informasi, ubah status, atau hapus tugas yang sudah tidak diperlukan.</p></div>', unsafe_allow_html=True)
+elif page == "Kelola Tugas":
+    st.markdown('<div class="hero"><h1>Kelola Tugas </h1><p>Edit informasi, ubah status, atau hapus tugas yang sudah tidak diperlukan.</p></div>', unsafe_allow_html=True)
     if tasks.empty:
         st.info("Belum ada tugas untuk dikelola. Tambahkan tugas terlebih dahulu.")
     else:
-        search = st.text_input("🔎 Cari tugas atau mata kuliah", placeholder="Ketik kata kunci...")
+        search = st.text_input(" Cari tugas atau mata kuliah", placeholder="Ketik kata kunci...")
         filtered = tasks.copy()
         if search.strip():
             mask = filtered["title"].str.contains(search, case=False, na=False) | filtered["course"].str.contains(search, case=False, na=False)
@@ -323,7 +301,7 @@ elif page == "🗂️ Kelola Tugas":
             "id":"ID", "title":"Nama Tugas", "course":"Mata Kuliah", "deadline":"Deadline",
             "priority":"Prioritas", "status":"Status"}), use_container_width=True, hide_index=True)
 
-        st.markdown('<div class="section-title">✏️ Edit atau Hapus Tugas</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-title"> Edit atau Hapus Tugas</div>', unsafe_allow_html=True)
         if filtered.empty:
             st.warning("Tidak ada tugas yang cocok dengan pencarian.")
         else:
@@ -345,7 +323,7 @@ elif page == "🗂️ Kelola Tugas":
                 statuses = ["Belum selesai", "Sedang dikerjakan", "Selesai"]
                 current_status = row["status"] if row["status"] in statuses else "Belum selesai"
                 new_status = st.selectbox("Status", statuses, index=statuses.index(current_status))
-                save = st.form_submit_button("💾 Simpan Perubahan", use_container_width=True)
+                save = st.form_submit_button("Simpan Perubahan", use_container_width=True)
                 if save:
                     if not new_title.strip() or not new_course.strip():
                         st.error("Nama tugas dan mata kuliah tidak boleh kosong.")
@@ -358,7 +336,7 @@ elif page == "🗂️ Kelola Tugas":
             st.markdown("#### Hapus tugas")
             st.warning("Penghapusan bersifat permanen dan tidak dapat dibatalkan.")
             confirm = st.checkbox(f"Saya yakin ingin menghapus tugas #{selected_id}")
-            if st.button("🗑️ Hapus Tugas", disabled=not confirm):
+            if st.button(" Hapus Tugas", disabled=not confirm):
                 delete_task(user["id"], selected_id)
                 st.success("Tugas berhasil dihapus.")
                 st.rerun()
