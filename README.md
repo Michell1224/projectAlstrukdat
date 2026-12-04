@@ -8,6 +8,18 @@
 - Tambah, cari, edit, ubah status, dan hapus tugas
 - Database SQLite
 
+## Struktur File
+| File | Isi |
+|------|-----|
+| `app.py` | Titik masuk: konfigurasi halaman, gerbang login, sidebar, pemilihan halaman |
+| `config.py` | `APP_DIR` dan `DB_PATH` |
+| `security.py` | `hash_password`, `verify_password` |
+| `database.py` | Koneksi, `init_db`, register/login, CRUD tugas |
+| `auth.py` | Sesi login dan tampilan Login/Register |
+| `views/dashboard.py` | Halaman Dashboard |
+| `views/add_task.py` | Halaman Tambah Tugas |
+| `views/manage_tasks.py` | Halaman Kelola Tugas |
+
 ## Menjalankan di Windows
 Buka terminal pada folder yang berisi `app.py`, lalu jalankan:
 
